@@ -8,9 +8,7 @@ from Score import (SCORE_MIN, SCORE_MAX, PASS_SCORE, grade_calculation)
 
 from color_function import (
     colorize,
-    GREEN,
     RED,
-    CYAN,
     YELLOW
 )
 
