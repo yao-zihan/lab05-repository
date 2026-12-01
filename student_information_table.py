@@ -26,6 +26,7 @@ def student_from_csv(line):
         return None
     student_id = parts[0] , name = parts[1] , email = parts[2] , score_text = parts[3]
 
+    """validate_score returns two values:score and "". We use _ to replace "". """
     score, _ = grade_calculation(score_text)    #This line uses AI, "_" means give up the second information.
 
     if score is None:
