@@ -49,10 +49,18 @@ class Student:
             raise ValueError(
                 colorize(f"Please enter a score between {Student.MIN_SCORE:.0f} and {Student.MAX_SCORE:.0f}", RED))
 
-        self.name = cleaned_name
-        self.email = cleaned_email
+        self._name = cleaned_name
+        self._email = cleaned_email
         self.student_id = cleaned_id
         self.score = score
+
+    @property
+    def name(self):
+        return self._name
+
+    @property
+    def email(self):
+        return self._email
 
     def is_passed(self):
         """return true if student passed the exam."""
