@@ -1,93 +1,80 @@
-SCORE_MIN = 0
-SCORE_MAX = 100
-PASS_SCORE = 60.0
+"""
+This file is used to define the student data file.
+Using “class” to store the basic information about the student, including name,email,id and score.
+All by ourselves!
+"""
 
-"""To create a file that store the scores of the students which is learned from AI"""
-DATA_FILE = "students.csv"
-CSV_HEADER = "student_id,name,email,score"        # CSV header (AI)
+from Score import (SCORE_MIN, SCORE_MAX, PASS_SCORE, grade_calculation)
 
-"""This file is used to define the student data file"""
+from color_function import (
+    colorize,
+    RED,
+    YELLOW
+)
+
 def title_name(name):
     """Clean and format a student's name."""
-    return " ".join(name.strip().split().title())      #Using" "to split the names.
+    return " ".join(name.strip().split().title())  # Using a " " to split the names.
+
 
 def clean_email(email):
     """Clean and format a student's email."""
     cleaned_email = email.strip().lower()
     if "@" not in cleaned_email:
-        return None,"Missing @ symbol"
-    if "."not in cleaned_email:
-        return None,"Missing a DOT"
-    return cleaned_email,"Valid"
+        return None, colorize("Missing @ symbol", YELLOW)
+    if "." not in cleaned_email:
+        return None, colorize("Missing a DOT", YELLOW)
+    return cleaned_email, "Valid"
 
-def grade_calculation(score):
-    """Calculate a grade."""
-    if score >= 90:
-        return "A"
-    elif score >= 80:
-        return "B"
-    elif score >= 70:
-        return "C"
-    elif score >= 60:
-        return "D"
-    else:
-        return "F"
 
-def average_score(students):
-    """Calculate a average score."""
-    if not students:
-        return None,
-    total_score = 0
-    for student in students:
-        total_score += student.score
-    return total_score/len(students)
+class Student:
+    """This class is used to define the student data file"""
+    MIN_SCORE = SCORE_MIN
+    MAX_SCORE = SCORE_MAX
 
-def highest_score(students):
-    """Calculate a highest score."""
-    if not students:
-        return None
-    highest = students[0].score
-    best = students[0]
-    for student in students:
+    def __init__(self, name, email, score, student_id):
+        cleaned_name = clean_email(name)
 
-        if student.score > highest :
-            highest = student.score
-            best = student
-    return highest,best
+        cleaned_email = clean_email(email)
 
-def lowest_score(students):
-    """Calculate a lowest score."""
-    if not students:
-        return None
-    lowest = students[0].score
-    worst = students[0]
-    for student in students:
+        cleaned_id = student_id.strip()
 
-        if student.score < lowest :
-            lowest = student.score
-            worst = student
-    return lowest,worst
+        if not cleaned_id:
+            raise ValueError(colorize("Please enter a valid student ID", RED))
 
-def grade_statistics(students):
-    """Count the number of students in each grade."""
-    count_a = 0
-    count_b = 0
-    count_c = 0
-    count_d = 0
-    count_f = 0
-    for student in students:
-        grade = grade_calculation(student.score)
-        if grade == "A":
-            count_a += 1
-        elif grade == "B":
-            count_b += 1
-        elif grade == "C":
-            count_c += 1
-        elif grade == "D":
-            count_d += 1
+        if not cleaned_id.startwith("W"):
+            raise ValueError(colorize("Please enter a student ID start with W", RED))
+
+        if not (Student.MIN_SCORE <= score <= Student.MAX_SCORE):
+            raise ValueError(
+                colorize(f"Please enter a score between {Student.MIN_SCORE:.0f} and {Student.MAX_SCORE:.0f}", RED))
+
+        self._name = cleaned_name
+        self._email = cleaned_email
+        self.student_id = cleaned_id
+        self.score = score
+
+    @property
+    def name(self):
+        return self._name
+
+    @property
+    def email(self):
+        return self._email
+
+    def is_passed(self):
+        """return true if student passed the exam."""
+        return self.score >= PASS_SCORE
+
+    def grade(self):
+        """return the grade of the student."""
+        return grade_calculation(self.score)
+
+    def __str__(self):
+        if self.is_passed():
+            status = "PASS"
         else:
-            count_f += 1
-    return {"A": count_a, "B": count_b, "C": count_c, "D": count_d, "F": count_f}
-
-
-
+            status = "FAIL"
+        return (f"id {self.student_id} | name {self.name} | "
+                f"email {self.email} | score {self.score:.1f} | "
+                f"status {self.grade()} | {status}")

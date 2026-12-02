@@ -1,3 +1,8 @@
+"""
+This file is used to define the score statistics.
+Including the method of grade calculation and average score.
+"""
+
 SCORE_MIN = 0
 SCORE_MAX = 100
 PASS_SCORE = 60.0
@@ -22,7 +27,8 @@ def average_score(students):
     total_score = 0
     for student in students:
         total_score += student.score
-    return total_score/len(students)
+    average = total_score / len(students)
+    return  average
 
 def highest_score(students):
     """Calculate a highest score."""
