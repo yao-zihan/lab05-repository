@@ -139,17 +139,17 @@ def show_statistics(students):
     highest , best = highest_score(students)
     lowest , worst = lowest_score(students)
     average = average_score(students)
-    count_a , count_b , count_c , count_d , count_f = grade_statistics(students)
+    status = grade_statistics(students)
 
     print(f"Number of students{len(students)}")
     print(f"Best:{best} {highest}")
     print(f"Worst:{worst} {lowest}")
     print(f"Average score: {average}")
-    print(f"A:{count_a}")
-    print(f"B:{count_b}")
-    print(f"C:{count_c}")
-    print(f"D:{count_d}")
-    print(f"F:{count_f}")
+    print(f"A:{status["A"]}")
+    print(f"B:{status["B"]}")
+    print(f"C:{status["C"]}")
+    print(f"D:{status["D"]}")
+    print(f"F:{status["F"]}")
     print(f"pass rate: {pass_rate:.1%}")
 
 #-----------------------------------choice 9-----------------------------------------

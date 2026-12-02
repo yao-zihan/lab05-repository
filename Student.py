@@ -14,7 +14,7 @@ from color_function import (
 
 def title_name(name):
     """Clean and format a student's name."""
-    return " ".join(name.strip().split().title())  # Using a " " to split the names.
+    return " ".join(name.strip().split()).title()  # Using a " " to split the names.
 
 
 def clean_email(email):
@@ -33,16 +33,21 @@ class Student:
     MAX_SCORE = SCORE_MAX
 
     def __init__(self, name, email, score, student_id):
-        cleaned_name = clean_email(name)
+        cleaned_name = title_name(name)
 
-        cleaned_email = clean_email(email)
+        cleaned_email, message= clean_email(email)
 
         cleaned_id = student_id.strip()
+        if not cleaned_name:  # Empty name check.
+            raise ValueError(colorize("Name cannot be empty", RED))
 
-        if not cleaned_id:
+        if cleaned_email is None:  # Empty email check.
+            raise ValueError(message)
+
+        if not cleaned_id:      # Empty id check.
             raise ValueError(colorize("Please enter a valid student ID", RED))
 
-        if not cleaned_id.startwith("W"):
+        if not cleaned_id.startswith("W"):
             raise ValueError(colorize("Please enter a student ID start with W", RED))
 
         if not (Student.MIN_SCORE <= score <= Student.MAX_SCORE):
