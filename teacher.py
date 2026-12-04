@@ -11,8 +11,13 @@ from color_function import (
     YELLOW
 )
 
+from Driver import print_header
+
 TEACHER_FILE = "teachers.csv"
 TEACHER_HEADER = "username ,password, table_name"
+
+def hashed_password(password):
+    return hashlib.sha256(password).hexdigest()
 
 class Teacher:
     def __init__(self, username, password, table_name):
@@ -39,6 +44,11 @@ class Teacher:
 
     def to_csv(self):
         return f"{self._username},{self._password},{self.table_name}"
+
+    def check_password(self, password):
+        if hashed_password(password) != self.password_store():
+            return False
+        return True
 
 def load_teacher():
     teachers = {}
@@ -77,7 +87,14 @@ def login(teachers, username, password):
     teacher = teachers.get(username)
     if teacher is None:
         return None
-    if password != teacher.password_store():
+    if teacher.check_password(password):
         return None
     return teacher.table_name
+
+def print_teacher_menu():
+    print_header("Teacher management system")
+    print("1.Register new teacher.")
+    print("2.Having an account, login.")
+    print("3.Exit")
+
 
