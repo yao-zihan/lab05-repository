@@ -14,7 +14,7 @@ from color_function import (
 from Driver import print_header
 
 TEACHER_FILE = "teachers.csv"
-TEACHER_HEADER = "username ,password, table_name"
+TEACHER_HEADER = "username ,password,table_name"
 
 def hashed_password(password):
     return hashlib.sha256(password).hexdigest()
@@ -52,13 +52,18 @@ class Teacher:
 
 def load_teacher():
     teachers = {}
-    with open(TEACHER_FILE, "r") as file:
-        lines = file.readlines()        #read the lines.Return ['W001,Yao,95.0\n', 'W002,Lin,80.0\n'] for example
+    try:
+        with open(TEACHER_FILE, "r") as file:  # "r" means read only.
+            lines = file.readlines()  # Read the rows at once.
+    except FileNotFoundError:
+        return teachers
+        #read the lines.Return ['W001,Yao,95.0\n', 'W002,Lin,80.0\n'] for example
+
     for line in lines[1:]:              #Skip the header.
         parts = line.strip().split(",")
         if len(parts) == 3:
             username, password, table_name = parts
-            teachers[username] = {"password": password, "table": table_name}
+            teachers[username] = Teacher(username, password, table_name)
     return teachers
 
 def save_teacher(teachers):
@@ -87,9 +92,9 @@ def login(teachers, username, password):
     teacher = teachers.get(username)
     if teacher is None:
         return None
-    if teacher.check_password(password):
-        return None
-    return teacher.table_name
+    if teacher.check_password(password) is True:
+        return teacher.table_name
+    return None
 
 def print_teacher_menu():
     print_header("Teacher management system")
@@ -97,4 +102,30 @@ def print_teacher_menu():
     print("2.Having an account, login.")
     print("3.Exit")
 
+def do_teacher():
+    while True:
+        print_teacher_menu()
+        teachers = load_teacher()
+        choice = input("Please select an option: ")
+        if choice == "1":
+            username = input("Please enter your username: ")
+            password = input("Please enter your password: ")
+            table_name = input("Please enter your table name: ")
+            register(teachers, username, password, table_name)
+            save_teacher(teachers)
+            print("Registered successfully!")
+        elif choice == "2":
+            teachers = load_teacher()
+            username = input("Please enter your username: ")
+            password = input("Please enter your password: ")
+            table_name = login(teachers, username, password)
+            if table_name is None:
+                raise ValueError("Login failed.")
+            else:
+                print(f"Login successfully! Get {table_name}")
+        elif choice == "3":
+            break
+        else:
+            print("Please enter a valid option.")
 
+do_teacher()
