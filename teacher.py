@@ -16,22 +16,18 @@ from Driver import print_header
 TEACHER_FILE = "teachers.csv"
 TEACHER_HEADER = "username ,password,table_name"
 
+#Using hash to store password. UTF-8 is used to turn input to the same form.
 def hashed_password(password):
-    return hashlib.sha256(password).hexdigest()
+    return hashlib.sha256(password.encode("utf-8")).hexdigest()
 
+#Create a teacher class to simplify the code.
 class Teacher:
     def __init__(self, username, password, table_name):
         self._username = username
         self._password = password
         self._table_name = table_name
 
-    def password_store(self):
-        """It's using hash to store the password.(the idea comes from AI)."""
-        return hashlib.sha256(self.password).hexdigest()
-    #The code is to turn password into hash.
-    """
-    Using setter to save teacher's information.
-    """
+#Set three main information.
     @property
     def username(self):
         return self._username
@@ -42,14 +38,17 @@ class Teacher:
     def table_name(self):
         return self._table_name
 
+#Turn the class data into CSV information.
     def to_csv(self):
         return f"{self._username},{self._password},{self.table_name}"
 
+#TO check if the input equals the password.
     def check_password(self, password):
-        if hashed_password(password) != self.password_store():
+        if hashed_password(password) != self._password:
             return False
         return True
 
+#Load information from CSV.
 def load_teacher():
     teachers = {}
     try:
@@ -66,14 +65,14 @@ def load_teacher():
             teachers[username] = Teacher(username, password, table_name)
     return teachers
 
+#Save teacher's information into the CSV.
 def save_teacher(teachers):
     with open(TEACHER_FILE, "w") as file:
         file.write(TEACHER_HEADER + "\n")       #\n is a must because [1:] will skip all the data.
         for teacher in teachers.values():
             file.write(teacher.to_csv() + "\n")
 
-    #This line I use dictionary to store dictionary Yao {password: 123  table: abc}
-
+#To get and validate the user's information.
 def register(teachers, username, password, table_name):
     username = username.strip()
     password = password.strip()
@@ -84,8 +83,9 @@ def register(teachers, username, password, table_name):
         raise ValueError(colorize("Password is too short!", RED))
     if not table_name:
         raise ValueError(colorize("Table name is empty!", RED))
-    teachers[username] = Teacher(username, password, table_name)        #Return the data to the class
+    teachers[username] = Teacher(username, hashed_password(password), table_name)        #Return the data to the class
 
+#To validate the state of the user.
 def login(teachers, username, password):
     username = username.strip()
     password = password.strip()
@@ -102,11 +102,12 @@ def print_teacher_menu():
     print("2.Having an account, login.")
     print("3.Exit")
 
+#To run the file.
 def do_teacher():
     while True:
         print_teacher_menu()
         teachers = load_teacher()
-        choice = input("Please select an option: ")
+        choice = input("Please select an option: ").strip()
         if choice == "1":
             username = input("Please enter your username: ")
             password = input("Please enter your password: ")
@@ -120,12 +121,11 @@ def do_teacher():
             password = input("Please enter your password: ")
             table_name = login(teachers, username, password)
             if table_name is None:
-                raise ValueError("Login failed.")
+                print("Login failed.")
             else:
-                print(f"Login successfully! Get {table_name}")
+                print(f"Login successfully! Get {table_name}!")
+                break
         elif choice == "3":
             break
         else:
             print("Please enter a valid option.")
-
-do_teacher()
