@@ -14,10 +14,31 @@ from color_function import (
 TEACHER_FILE = "teachers.csv"
 TEACHER_HEADER = "username ,password, table_name"
 
-def password_store(password):
-    """It's using hash to store the password.(the idea comes from AI."""
-    return hashlib.sha256(password).hexdigest()
-#The code is to turn password into hash.
+class Teacher:
+    def __init__(self, username, password, table_name):
+        self._username = username
+        self._password = password
+        self._table_name = table_name
+
+    def password_store(self):
+        """It's using hash to store the password.(the idea comes from AI)."""
+        return hashlib.sha256(self.password).hexdigest()
+    #The code is to turn password into hash.
+    """
+    Using setter to save teacher's information.
+    """
+    @property
+    def username(self):
+        return self._username
+    @property
+    def password(self):
+        return self._password
+    @property
+    def table_name(self):
+        return self._table_name
+
+    def to_csv(self):
+        return f"{self._username},{self._password},{self.table_name}"
 
 def load_teacher():
     teachers = {}
@@ -33,8 +54,8 @@ def load_teacher():
 def save_teacher(teachers):
     with open(TEACHER_FILE, "w") as file:
         file.write(TEACHER_HEADER + "\n")       #\n is a must because [1:] will skip all the data.
-        for username, text in teachers.items():
-            file.write(f"{username},{text['password']},{text['table']}\n")
+        for teacher in teachers.values():
+            file.write(teacher.to_csv() + "\n")
 
     #This line I use dictionary to store dictionary Yao {password: 123  table: abc}
 
@@ -48,3 +69,15 @@ def register(teachers, username, password, table_name):
         raise ValueError(colorize("Password is too short!", RED))
     if not table_name:
         raise ValueError(colorize("Table name is empty!", RED))
+    teachers[username] = Teacher(username, password, table_name)        #Return the data to the class
+
+def login(teachers, username, password):
+    username = username.strip()
+    password = password.strip()
+    teacher = teachers.get(username)
+    if teacher is None:
+        return None
+    if password != teacher.password_store():
+        return None
+    return teacher.table_name
+
