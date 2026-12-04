@@ -8,10 +8,9 @@ import hashlib
 from color_function import (
     colorize,
     RED,
-    YELLOW
+    CYAN,
+    GREEN
 )
-
-from Driver import print_header
 
 TEACHER_FILE = "teachers.csv"
 TEACHER_HEADER = "username ,password,table_name"
@@ -81,8 +80,13 @@ def register(teachers, username, password, table_name):
         raise ValueError(colorize("Username is cannot be empty!", RED))
     if len(password) < 4:
         raise ValueError(colorize("Password is too short!", RED))
+    if username in teachers:
+        raise ValueError(colorize("Username already exists!", RED))
     if not table_name:
         raise ValueError(colorize("Table name is empty!", RED))
+    for teacher in teachers.values():
+        if table_name in teacher.table_name:
+            raise ValueError(colorize("Table name already exists!", RED))
     teachers[username] = Teacher(username, hashed_password(password), table_name)        #Return the data to the class
 
 #To validate the state of the user.
@@ -95,6 +99,13 @@ def login(teachers, username, password):
     if teacher.check_password(password) is True:
         return teacher.table_name
     return None
+
+def print_header(title):
+    """Print a header to the screen."""
+    print()
+    print("=" * 42)
+    print(colorize(title, CYAN))
+    print("=" * 42)
 
 def print_teacher_menu():
     print_header("Teacher management system")
@@ -112,9 +123,12 @@ def do_teacher():
             username = input("Please enter your username: ")
             password = input("Please enter your password: ")
             table_name = input("Please enter your table name: ")
-            register(teachers, username, password, table_name)
-            save_teacher(teachers)
-            print("Registered successfully!")
+            try:
+                register(teachers, username, password, table_name)
+                save_teacher(teachers)
+                print(colorize("Registered successfully!", GREEN))
+            except ValueError as error:
+                print(colorize(f"Register failed: {error}", RED))
         elif choice == "2":
             teachers = load_teacher()
             username = input("Please enter your username: ")

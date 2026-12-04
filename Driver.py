@@ -9,9 +9,11 @@ from color_function import(
     CYAN,
     YELLOW
 )
+from Student import Student, title_name
 from student_information_table import DATA_FILE , student_from_csv , student_to_csv , CSV_HEADER
 from Score import PASS_SCORE
 from Score import highest_score , lowest_score , average_score , grade_statistics
+from teacher import do_teacher
 
 """This file is about some functions of menu."""
 def print_header(title):
@@ -35,7 +37,145 @@ def print_menu():
     print(" 9. Save statistics")
     print(" 0. Exit program")
 
-#----------------------------------------------------------------------------
+#------------------------------choice 1-------------------------------
+def display_all_students(students):
+    """Display all students"""
+    if not students:
+        print(colorize("The student list is empty.", YELLOW))
+        return
+
+    print("=" * 37, "Student List", "=" * 37)
+    print(f"ID        |        Name        |          Email          |  Score  |  Grade  |Passing or not")
+    print("-" * 88)
+    for student in students:
+        print(f"{student.student_id: <10}|{student.name: <20}|{student.email: <25}|{student.score: <9}|{student.grade():<9}|{student.is_passed()}")
+    print("-" * 88)
+    print(f"Number of students: {len(students)}")
+    print(f"Average Score: {average_score(students)}")
+    print(f"Grade Statistics: {grade_statistics(students)}")
+    print(f"Highest Score: {highest_score(students)}")
+    print(f"Lowest Score: {lowest_score(students)}")
+    passing = 0
+    for student in students:
+        if student.score >= 60.0:
+            passing += 1
+    print(f"Passing rate: {passing / len(students)*100}%")
+
+
+#------------------------------choice 2-------------------------------
+def add_new_student(students):
+    """Add a new student to the student list."""
+    while True:
+        name = get_nonempty("Student Name is:")    # Add the name
+        while True:
+            cleaned_email = get_nonempty("Student Email is:")    # Add the email with the true form
+            if "@" not in cleaned_email and "." in cleaned_email:
+                print(colorize("Missing @ symbol",YELLOW))
+            elif "." not in cleaned_email and "@" in cleaned_email:
+                print(colorize("Missing a DOT",YELLOW))
+            elif "@" and "." not in cleaned_email:
+                print(colorize("Missing a DOT and @ symbol",YELLOW))
+            else:
+                cleaned_email = cleaned_email.strip().lower()
+                break
+        email = cleaned_email
+        while True:                                  # Add the score
+            try:
+                score_in = float(get_nonempty("Student Score is:"))
+                if score_in >= 100.0 or score_in <= 0.0:
+                    print(colorize("Please enter a score between 0 and 100", RED))
+                else:
+                    break
+            except ValueError:
+                print(colorize("Invalid input of score", YELLOW))
+        score = score_in
+        while True:                           # Add the Student ID
+            cleaned_id = get_nonempty("Student ID is:")
+            if not cleaned_id.startswith("W"):
+                print(colorize("Please enter a student ID start with W", YELLOW))
+            else:
+                student_id = cleaned_id
+                student_id = student_id.strip()
+                break
+
+        try:
+            new_student = Student(name, email, score, student_id)     # Add into the student list
+            students.append(new_student)
+            print(colorize(f"Successfully added new student:{new_student}", GREEN))
+            break
+        except ValueError:
+            print(colorize("Invalid input", RED))
+
+# -----------------------------choice 3-------------------------------
+def edit_student(students):
+    """Edit a student from student list"""
+    while True:
+        target_student = get_nonempty("Input the id of the student you want to edit:")
+        found_student = None
+        for s in students:
+            if s.student_id == target_student:         # Choose the student whose information need to edit
+                found_student = s
+                break
+
+        if  found_student is not None:
+            print(colorize(f"Successfully selected the student:{found_student.name} {found_student.student_id}", GREEN))
+            break
+        else:
+            print(colorize("Student not found", YELLOW))
+    while True:
+        print("Which information of the student you want to change?")
+        print("1. name")
+        print("2. email")
+        print("3. score")                              # Choose which information to edit
+        print("4. student id")
+        print("5. Exit")
+        number = get_nonempty("Please enter your choice: ")
+        if number == "1":         # Change the name
+            name_change = title_name(get_nonempty("Please enter the name of the student: "))
+            found_student._name = name_change
+            print(colorize(f"Successfully changed the name of the student: {name_change}", GREEN))
+
+        if number == "2":         # Change the email
+            while True:
+                email_change = get_nonempty("Student Email is:")
+                if "@" not in email_change and "." in email_change:
+                    print(colorize("Missing @ symbol", YELLOW))
+                elif "." not in email_change and "@" in email_change:
+                    print(colorize("Missing a DOT", YELLOW))
+                elif "@" and "." not in email_change:
+                    print(colorize("Missing a DOT and @ symbol", YELLOW))
+                else:
+                    email_change = email_change.strip().lower()
+                    break
+            found_student._email = email_change
+            print(colorize(f"Successfully changed the email is:{email_change}", GREEN))
+
+        if number == "3":         # Change the score
+            while True:
+                try:
+                    score_change = float(get_nonempty("Student Score is:"))
+                    if score_change >= 100.0 or score_change <= 0.0:
+                        print(colorize("Please enter a score between 0 and 100", RED))
+                    else:
+                        break
+                except ValueError:
+                    print(colorize("Invalid input of score", YELLOW))
+            found_student.score = score_change
+            print(colorize(f"Successfully changed the score is:{score_change}", GREEN))
+
+        if number == "4":         # Change the student id
+            while True:
+                id_change = get_nonempty("Student ID is:")
+                if not id_change.startswith("W"):
+                    print(colorize("Please enter a student ID start with W", YELLOW))
+                else:
+                    id_change = id_change.strip()
+                    break
+            found_student.student_id = id_change
+            print(colorize(f"Successfully changed the student ID is:{id_change}", GREEN))
+        if number == "5":         # Conclude and exit
+            print("Exit successfully.")
+            break
 
 
 # -----------------------------choice 4-------------------------------
@@ -182,3 +322,5 @@ def save_students(students, filename=DATA_FILE):
         print(colorize(f"Save error {error}", RED))
         return False
 #-----------------------------------MAIN-----------------------------------------
+if __name__ == "__main__":
+    do_teacher()
