@@ -13,7 +13,7 @@ from color_function import (
 )
 
 TEACHER_FILE = "teachers.csv"
-TEACHER_HEADER = "username ,password,table_name"
+TEACHER_HEADER = "username,password,table_name"
 
 #Using hash to store password. UTF-8 is used to turn input to the same form.
 def hashed_password(password):
@@ -138,7 +138,7 @@ def do_teacher():
                 print("Login failed.")
             else:
                 print(f"Login successfully! Get {table_name}!")
-                break
+                return table_name
         elif choice == "3":
             return None
         else:

@@ -35,7 +35,7 @@ def highest_score(students):
     if not students:
         return None
     highest = students[0].score
-    best = students[0]
+    best = students[0].name
     for student in students:
 
         if student.score > highest :
@@ -48,7 +48,7 @@ def lowest_score(students):
     if not students:
         return None
     lowest = students[0].score
-    worst = students[0]
+    worst = students[0],name
     for student in students:
 
         if student.score < lowest :

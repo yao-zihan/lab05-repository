@@ -3,17 +3,11 @@ This file is used to define the method of CSV.
 The CSV method is the advice of AI.
 """
 
-from Score import grade_calculation
-from dataclasses import dataclass
+from Score import SCORE_MIN, SCORE_MAX
+from Student import Student
 
 CSV_HEADER = "student_id,name,email,score"
 
-@dataclass
-class Student:
-    student_id: str
-    name: str
-    email: str
-    score: float
 
 def student_from_csv(line):
     """
@@ -25,12 +19,19 @@ def student_from_csv(line):
         return None
     student_id, name, email, score_text = parts
 
-    """validate_score returns two values:score and "". We use _ to replace "". """
-    score, _ = grade_calculation(score_text)    #This line uses AI, "_" means give up the second information.
-
-    if score is None:
+    try:
+        score = float(score_text)
+    except ValueError:
         return None
-    return Student(student_id=student_id, name=name, email=email, score=score)
+
+    if not (SCORE_MIN <= score <= SCORE_MAX):
+        return None
+
+    try:
+        return Student(name, email, score, student_id)
+    except ValueError:
+        return None
+
 
 def student_to_csv(student):
     """Turn students into csv string"""

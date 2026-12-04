@@ -82,7 +82,7 @@ def add_new_student(students):
         while True:                                  # Add the score
             try:
                 score_in = float(get_nonempty("Student Score is:"))
-                if score_in >= 100.0 or score_in <= 0.0:
+                if score_in > 100.0 or score_in < 0.0:
                     print(colorize("Please enter a score between 0 and 100", RED))
                 else:
                     break
@@ -250,7 +250,7 @@ def filter_student(students):
         if answer not in ("P","F"):
             print(colorize("please enter correct answer",RED))
             return
-        result = filter_by_pass(students, answer == "p")
+        result = filter_by_pass(students, answer == "P")
 
     elif choice == "0":                            #Exit
         return
