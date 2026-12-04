@@ -6,7 +6,6 @@ The CSV method is the advice of AI.
 from Score import grade_calculation
 from dataclasses import dataclass
 
-DATA_FILE = "students.csv"
 CSV_HEADER = "student_id,name,email,score"
 
 @dataclass
@@ -24,7 +23,7 @@ def student_from_csv(line):
     parts = line.strip().split(",")
     if len(parts) != 4:
         return None
-    student_id = parts[0] , name = parts[1] , email = parts[2] , score_text = parts[3]
+    student_id, name, email, score_text = parts
 
     """validate_score returns two values:score and "". We use _ to replace "". """
     score, _ = grade_calculation(score_text)    #This line uses AI, "_" means give up the second information.

@@ -140,6 +140,6 @@ def do_teacher():
                 print(f"Login successfully! Get {table_name}!")
                 break
         elif choice == "3":
-            break
+            return None
         else:
             print("Please enter a valid option.")
