@@ -47,8 +47,8 @@ class Teacher:
             return False
         return True
 
-#Load information from CSV.
 def load_teacher():
+    """Load all teachers from the CSV file into a dict {username: Teacher}."""
     teachers = {}
     try:
         with open(TEACHER_FILE, "r") as file:  # "r" means read only.
@@ -103,11 +103,12 @@ def login(teachers, username, password):
 def print_header(title):
     """Print a header to the screen."""
     print()
-    print("=" * 42)
+    print(colorize("=" * 42, CYAN))
     print(colorize(title, CYAN))
-    print("=" * 42)
+    print(colorize("=" * 42, CYAN))
 
 def print_teacher_menu():
+    """TO print a menu for teachers."""
     print_header("Teacher management system")
     print("1.Register new teacher.")
     print("2.Having an account, login.")

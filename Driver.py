@@ -15,13 +15,12 @@ from Score import PASS_SCORE
 from Score import highest_score , lowest_score , average_score , grade_statistics
 from teacher import do_teacher
 
-"""This file is about some functions of menu."""
 def print_header(title):
     """Print a header to the screen."""
     print()
-    print("=" * 42)
+    print(colorize("=" * 42, CYAN))
     print(colorize(title, CYAN))
-    print("=" * 42)
+    print(colorize("=" * 42, CYAN))
 
 def print_menu():
     """display the menu options"""
@@ -48,7 +47,8 @@ def display_all_students(students):
     print(f"ID        |        Name        |          Email          |  Score  |  Grade  |Passing or not")
     print("-" * 88)
     for student in students:
-        print(f"{student.student_id: <10}|{student.name: <20}|{student.email: <25}|{student.score: <9}|{student.grade():<9}|{student.is_passed()}")
+        status = colorize("PASS", GREEN) if student.is_passed() else colorize("FAIL", RED)
+        print(f"{student.student_id: <10}|{student.name: <20}|{student.email: <25}|{student.score: <9}|{student.grade():<9}|{status}")
     print("-" * 88)
     print(f"Number of students: {len(students)}")
     print(f"Average Score: {average_score(students)}")
@@ -220,16 +220,16 @@ def search_students(students, query):
     return matches
 
 #-----------------------------choice 7-------------------------------
-"""Return student by grade."""
 def filter_by_grade(students, letter):
+    #Return student by grade.
     return [student for student in students if student.grade() == letter]
 
-"""Return student by passed or not."""
 def filter_by_pass(students, passed):
+    # Return student by passed or not.
     return [student for student in students if student.is_passed() == passed]
 
-"""Mix the two functions above."""
 def filter_student(students):
+    # Mix the two functions above.
     print_header("Filter student")
     if not students:
         print("No students")
@@ -246,7 +246,7 @@ def filter_student(students):
         result = filter_by_grade(students, letter)
 
     elif choice == "2":                            #Filter by passed or not.
-        answer = input("please enter P or F")
+        answer = input("please enter P or F: ")
         if answer not in ("P","F"):
             print(colorize("please enter correct answer",RED))
             return
@@ -268,7 +268,7 @@ def filter_student(students):
 #-----------------------------------choice 8-----------------------------------------
 
 def show_statistics(students):
-    """Show the statistics of students."""
+    #Show the statistics of students.
     print_header("Show statistics")
     if not students:
         print("No students")
@@ -284,8 +284,8 @@ def show_statistics(students):
     status = grade_statistics(students)
 
     print(f"Number of students{len(students)}")
-    print(f"Best:{best} {highest}")
-    print(f"Worst:{worst} {lowest}")
+    print(f"Best: {colorize(str(best), GREEN)} {highest}")      #Using color to differentiate best and worst.
+    print(f"Worst: {colorize(str(worst), RED)} {lowest}")
     print(f"Average score: {average}")
     print(f"A:{status["A"]}")
     print(f"B:{status["B"]}")
@@ -335,6 +335,7 @@ def students_file(table_name):
     return f"students_{safe}.csv"
 
 def student_main(table_name):
+    """A merge of the functions above, acting as the main function."""
     filename = students_file(table_name)
     students = load_students(filename)
 
