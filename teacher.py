@@ -12,7 +12,7 @@ from color_function import (
     GREEN
 )
 
-TEACHER_FILE = "teachers.csv"
+TEACHER_FILE = "data/teachers.csv"
 TEACHER_HEADER = "username,password,table_name"
 
 #Using hash to store password. UTF-8 is used to turn input to the same form.
