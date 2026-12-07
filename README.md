@@ -14,7 +14,8 @@ Teachers can register, log in, and manage the students in their own class.
 
 - Teacher registration and login (passwords stored as SHA-256 hashes)
 - Each teacher manages their own class (one CSV file per class)
-- Add / edit / delete / search students
+- Add / edit / delete students
+- Search students by name / id(starts with W) / email
 - Filter students by grade (A-F) or by pass/fail
 - Show statistics: average, highest, lowest, pass rate, grade distribution
 - Save and load data from CSV files
