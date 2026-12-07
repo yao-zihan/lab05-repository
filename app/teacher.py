@@ -22,20 +22,40 @@ def hashed_password(password):
 #Create a teacher class to simplify the code.
 class Teacher:
     def __init__(self, username, password, table_name):
-        self._username = username
-        self._password = password
-        self._table_name = table_name
+        self.username = username
+        self.password = password
+        self.table_name = table_name
 
 #Set three main information.
     @property
     def username(self):
         return self._username
+    @username.setter
+    def username(self, value):
+        cleaned_username = value.strip()
+        if not cleaned_username:
+            raise ValueError(colorize("Username is empty!", RED))
+        self._username = cleaned_username
+
     @property
     def password(self):
         return self._password
+    @password.setter
+    def password(self, value):
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(colorize("Password cannot be empty!", RED))
+        self._password = value.strip()
+
     @property
     def table_name(self):
         return self._table_name
+    @table_name.setter
+    def table_name(self, value):
+        cleaned_table_name = value.strip()
+        if not cleaned_table_name:
+            raise ValueError(colorize("Table name cannot be empty!", RED))
+        self._table_name = cleaned_table_name
+
 
 #Turn the class data into CSV information.
     def to_csv(self):
@@ -76,14 +96,10 @@ def register(teachers, username, password, table_name):
     username = username.strip()
     password = password.strip()
     table_name = table_name.strip()
-    if not username :
-        raise ValueError(colorize("Username is cannot be empty!", RED))
     if len(password) < 4:
         raise ValueError(colorize("Password is too short!", RED))
     if username in teachers:
         raise ValueError(colorize("Username already exists!", RED))
-    if not table_name:
-        raise ValueError(colorize("Table name is empty!", RED))
     for teacher in teachers.values():
         if table_name == teacher.table_name:
             raise ValueError(colorize("Table name already exists!", RED))

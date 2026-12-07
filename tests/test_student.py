@@ -46,9 +46,9 @@ def test_student_creation_forth():
     assert s.grade() == "D"
 
 def test_student_creation_fifth():
-    s = Student("Zhang San", "zs@x.com", 50, "W005")
-    assert s.name == "Zhang San"
-    assert s.email == "zs@x.com"
+    s = Student("Jinsheng Wang", "jw@x.com", 50, "W005")
+    assert s.name == "Jinsheng Wang"
+    assert s.email == "jw@x.com"
     assert s.score == 50
     assert s.student_id == "W005"
     assert s.is_passed() is False

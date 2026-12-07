@@ -43,8 +43,8 @@ class Student:
         return self._name
     @name.setter
     def name(self, value):
-        cleaned_name = value.strip()
-        if not cleaned_name:  # Empty name check.
+        cleaned_name = title_name(value)  #Delete space and title the name
+        if not cleaned_name:
             raise ValueError(colorize("Name cannot be empty", RED))
         self._name = cleaned_name
 
@@ -53,9 +53,9 @@ class Student:
         return self._email
     @email.setter
     def email(self, value):
-        cleaned_email = value.strip()
-        if not cleaned_email:
-            raise ValueError(colorize("Email cannot be empty", RED))
+        cleaned_email, message = clean_email(value)
+        if cleaned_email is None:
+            raise ValueError(message)
         self._email = cleaned_email
 
 
