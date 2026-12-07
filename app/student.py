@@ -33,39 +33,55 @@ class Student:
     MAX_SCORE = SCORE_MAX
 
     def __init__(self, name, email, score, student_id):
-        cleaned_name = title_name(name)
-
-        cleaned_email, message= clean_email(email)
-
-        cleaned_id = student_id.strip()
-        if not cleaned_name:  # Empty name check.
-            raise ValueError(colorize("Name cannot be empty", RED))
-
-        if cleaned_email is None:  # Empty email check.
-            raise ValueError(message)
-
-        if not cleaned_id:      # Empty id check.
-            raise ValueError(colorize("Please enter a valid student ID", RED))
-
-        if not cleaned_id.startswith("W"):
-            raise ValueError(colorize("Please enter a student ID start with W", RED))
-
-        if not (Student.MIN_SCORE <= score <= Student.MAX_SCORE):
-            raise ValueError(
-                colorize(f"Please enter a score between {Student.MIN_SCORE:.0f} and {Student.MAX_SCORE:.0f}", RED))
-
-        self._name = cleaned_name
-        self._email = cleaned_email
-        self.student_id = cleaned_id
+        self.name = name
+        self.email = email
+        self.student_id = student_id
         self.score = score
 
     @property
     def name(self):
         return self._name
+    @name.setter
+    def name(self, value):
+        cleaned_name = value.strip()
+        if not cleaned_name:  # Empty name check.
+            raise ValueError(colorize("Name cannot be empty", RED))
+        self._name = cleaned_name
 
     @property
     def email(self):
         return self._email
+    @email.setter
+    def email(self, value):
+        cleaned_email = value.strip()
+        if not cleaned_email:
+            raise ValueError(colorize("Email cannot be empty", RED))
+        self._email = cleaned_email
+
+
+    @property
+    def student_id(self):
+        return self._student_id
+    @student_id.setter
+    def student_id(self, value):
+        cleaned_id = value.strip()
+        if not cleaned_id:
+            raise ValueError(colorize("Student ID cannot be empty", RED))
+        if not cleaned_id.startswith("W"):
+            raise ValueError(colorize("Please enter a student ID start with W", RED))
+        self._student_id = cleaned_id
+
+    @property
+    def score(self):
+        return self._score
+    @score.setter
+    def score(self, value):
+        if not isinstance(value, (float, int)):
+            raise ValueError(colorize("Score should be a number!", RED))
+        if not (Student.MIN_SCORE <= value <= Student.MAX_SCORE):
+            raise ValueError(
+                colorize(f"Please enter a score between {Student.MIN_SCORE:.0f} and {Student.MAX_SCORE:.0f}!", RED))
+        self._score = value
 
     def is_passed(self):
         """return true if student passed the exam."""

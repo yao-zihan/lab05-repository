@@ -85,7 +85,7 @@ def register(teachers, username, password, table_name):
     if not table_name:
         raise ValueError(colorize("Table name is empty!", RED))
     for teacher in teachers.values():
-        if table_name in teacher.table_name:
+        if table_name == teacher.table_name:
             raise ValueError(colorize("Table name already exists!", RED))
     teachers[username] = Teacher(username, hashed_password(password), table_name)        #Return the data to the class
 
