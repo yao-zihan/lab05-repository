@@ -1,4 +1,4 @@
-from Student import Student, title_name, clean_email
+from app.student import Student, title_name, clean_email
 
 """Test strip"""
 def test_title_name():

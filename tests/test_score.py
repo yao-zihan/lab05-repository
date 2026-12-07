@@ -1,5 +1,5 @@
-from Score import average_score, highest_score, lowest_score, grade_statistics
-from Student import Student
+from app.score import average_score, highest_score, lowest_score, grade_statistics
+from app.student import Student
 
 def test_average_score():
     s1 = Student("Zhang San", "zs@x.com", 91, "W001")

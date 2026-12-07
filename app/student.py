@@ -4,9 +4,9 @@ Using “class” to store the basic information about the student, including na
 All by ourselves!
 """
 
-from Score import (SCORE_MIN, SCORE_MAX, PASS_SCORE, grade_calculation)
+from app.score import (SCORE_MIN, SCORE_MAX, PASS_SCORE, grade_calculation)
 
-from color_function import (
+from app.color import (
     colorize,
     RED,
     YELLOW

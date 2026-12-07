@@ -2,18 +2,18 @@
 This file is the driver of the system.
 """
 
-from color_function import(
+from app.color import(
     colorize,
     GREEN,
     RED,
     CYAN,
     YELLOW
 )
-from Student import Student, title_name
-from student_information_table import student_from_csv , student_to_csv , CSV_HEADER
-from Score import PASS_SCORE
-from Score import highest_score , lowest_score , average_score , grade_statistics
-from teacher import do_teacher
+from app.student import Student, title_name
+from app.storage import student_from_csv , student_to_csv , CSV_HEADER
+from app.score import PASS_SCORE
+from app.score import highest_score , lowest_score , average_score , grade_statistics
+from app.teacher import do_teacher
 
 def print_header(title):
     """Print a header to the screen."""
@@ -332,7 +332,7 @@ def students_file(table_name):
             safe += c
     if not safe:
         safe = "class"                      #Set a static name if the name before is not safe.
-    return f"students_{safe}.csv"
+    return f"data/students_{safe}.csv"
 
 def student_main(table_name):
     """A merge of the functions above, acting as the main function."""
@@ -388,6 +388,3 @@ def main():
         return
     print(f"Welcome! Entering table: {table_name}")
     student_main(table_name)
-
-if __name__ == "__main__":
-    main()

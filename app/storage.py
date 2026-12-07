@@ -3,8 +3,8 @@ This file is used to define the method of CSV.
 The CSV method is the advice of AI.
 """
 
-from Score import SCORE_MIN, SCORE_MAX
-from Student import Student
+from app.score import SCORE_MIN, SCORE_MAX
+from app.student import Student
 
 CSV_HEADER = "student_id,name,email,score"
 

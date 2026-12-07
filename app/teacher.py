@@ -5,7 +5,7 @@ It is using CSV to store teacher's information.
 
 import hashlib
 
-from color_function import (
+from app.color import (
     colorize,
     RED,
     CYAN,
