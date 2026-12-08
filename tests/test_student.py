@@ -1,3 +1,5 @@
+"""Tests for app.student."""
+
 from app.student import Student, title_name, clean_email
 
 """Test strip"""

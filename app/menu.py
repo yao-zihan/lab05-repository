@@ -1,6 +1,4 @@
-"""
-This file is the driver of the system.
-"""
+"""This file is the driver of the system."""
 
 from app.color import(
     colorize,

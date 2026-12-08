@@ -1,7 +1,10 @@
+"""Tests for app.score."""
+
 from app.score import average_score, highest_score, lowest_score, grade_statistics
 from app.student import Student
 
 def test_average_score():
+    """Test average score works"""
     s1 = Student("Zhang San", "zs@x.com", 91, "W001")
     s2 = Student("Li Si", "ls@x.com", 89, "W002")
     s = [s1, s2]
@@ -9,6 +12,7 @@ def test_average_score():
     assert average == 90
 
 def test_highest_score():
+    """Test highest score works"""
     s1 = Student("Zhang San", "zs@x.com", 91, "W001")
     s2 = Student("Li Si", "ls@x.com", 89, "W002")
     s3 = Student("Zicong Lin", "zl@x.com", 100, "W003")
@@ -18,6 +22,7 @@ def test_highest_score():
     assert name == "Zicong Lin"
 
 def test_lowest_score():
+    """Test lowest score works"""
     s1 = Student("Zhang San", "zs@x.com", 91, "W001")
     s2 = Student("Li Si", "ls@x.com", 89, "W002")
     s3 = Student("Zicong Lin", "zl@x.com", 100, "W003")
@@ -28,6 +33,7 @@ def test_lowest_score():
     assert name == "Sucheng Zhao"
 
 def test_grade_statistics():
+    """Test grade statistics works"""
     s1 = Student("Zhang San", "zs@x.com", 91, "W001")
     s2 = Student("Li Si", "ls@x.com", 89, "W002")
     s3 = Student("Zicong Lin", "zl@x.com", 100, "W003")
