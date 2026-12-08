@@ -59,7 +59,32 @@ def display_all_students(students):
             passing += 1
     print(f"Passing rate: {passing / len(students)*100}%")
 
+def score_rank(students):
+    """Show every student's name and score"""
+    print_header("Score rank")
+    if not students:
+        print(colorize("The student list is empty.", CYAN))
+        return
 
+    # Copy the list.
+    ranked = []
+    for student in students:
+        ranked.append(student)
+
+    n = len(ranked)
+    for i in range(n - 1):
+        for j in range(n - 1 - i):
+            if ranked[j].score < ranked[j + 1].score:
+                temp = ranked[j]
+                ranked[j] = ranked[j + 1]
+                ranked[j + 1] = temp
+
+    # Print the name and the score.
+    position = 1
+    for student in ranked:
+        hearts = "❤" * int(student.score / 10)
+        print(f"{position:<2}. {student.name:<6} score: {student.score:<6.1f} {hearts}")
+        position += 1
 #------------------------------choice 2-------------------------------
 def add_new_student(students):
     """Add a new student to the student list."""
@@ -343,6 +368,7 @@ def student_main(table_name):
 
         if choice == "1":
             display_all_students(students)
+            score_rank(students)
         elif choice == "2":
             add_new_student(students)
         elif choice == "3":
