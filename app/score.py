@@ -23,7 +23,7 @@ def grade_calculation(score):
 def average_score(students):
     """Calculate a average score."""
     if not students:
-        return None,
+        return None
     total_score = 0
     for student in students:
         total_score += student.score
@@ -35,12 +35,12 @@ def highest_score(students):
     if not students:
         return None
     highest = students[0].score
-    best = students[0]
+    best = students[0].name
     for student in students:
 
         if student.score > highest :
             highest = student.score
-            best = student
+            best = student.name
     return highest,best
 
 def lowest_score(students):
@@ -48,12 +48,12 @@ def lowest_score(students):
     if not students:
         return None
     lowest = students[0].score
-    worst = students[0]
+    worst = students[0].name
     for student in students:
 
         if student.score < lowest :
             lowest = student.score
-            worst = student
+            worst = student.name
     return lowest,worst
 
 def grade_statistics(students):
