@@ -42,11 +42,10 @@ def display_all_students(students):
         return
 
     print("=" * 37, "Student List", "=" * 37)
-    print(f"ID        |        Name        |          Email          |  Score  |  Grade  |Passing or not")
+    print(f"ID                |Name                |Email                    |Score    |Grade    |Passing or not")
     print("-" * 88)
     for student in students:
-        status = colorize("PASS", GREEN) if student.is_passed() else colorize("FAIL", RED)
-        print(f"{student.student_id: <10}|{student.name: <20}|{student.email: <25}|{student.score: <9}|{student.grade():<9}|{status}")
+        print(f"{student.student_id: <18}|{student.name: <20}|{student.email: <25}|{student.score: <9}|{student.grade():<9}|{student.is_passed()}")
     print("-" * 88)
     print(f"Number of students: {len(students)}")
     print(f"Average Score: {average_score(students)}")
@@ -89,7 +88,13 @@ def score_rank(students):
 def add_new_student(students):
     """Add a new student to the student list."""
     while True:
-        name = get_nonempty("Student Name is:")    # Add the name
+        while True:
+            name = get_nonempty("Student Name is:")    # Add the name
+            if name.isdigit():
+                print(colorize("Name can't be just numbers.", YELLOW))
+            else:
+                break
+
         while True:
             cleaned_email = get_nonempty("Student Email is:")    # Add the email with the true form
             if "@" not in cleaned_email and "." in cleaned_email:
@@ -114,7 +119,14 @@ def add_new_student(students):
         score = score_in
         while True:                           # Add the Student ID
             cleaned_id = get_nonempty("Student ID is:")
-            if not cleaned_id.startswith("W"):
+            repeated_name = False
+            for student in students:
+                if student.student_id == cleaned_id:
+                    repeated_name = True
+                    break
+            if repeated_name:
+                print(colorize(f"The student id already exists", YELLOW))
+            elif not cleaned_id.startswith("W"):
                 print(colorize("Please enter a student ID start with W", YELLOW))
             else:
                 student_id = cleaned_id
