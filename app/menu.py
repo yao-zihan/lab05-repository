@@ -12,6 +12,7 @@ from app.storage import student_from_csv , student_to_csv , CSV_HEADER
 from app.score import PASS_SCORE
 from app.score import highest_score , lowest_score , average_score , grade_statistics
 from app.teacher import do_teacher
+import copy
 
 def print_header(title):
     """Print a header to the screen."""
@@ -32,6 +33,7 @@ def print_menu():
     print(" 7. Filter student")
     print(" 8. Show statistics")
     print(" 9. Save statistics")
+    print(" u. Undo Add / Edit / Delete operation")
     print(" 0. Exit program")
 
 #------------------------------choice 1-------------------------------
@@ -209,7 +211,7 @@ def edit_student(students):
             found_student.student_id = id_change
             print(colorize(f"Successfully changed the student ID is:{id_change}", GREEN))
         if number == "5":         # Conclude and exit
-            print("Exit successfully.")
+            print("Exit editing!")
             break
 
 
@@ -373,10 +375,16 @@ def student_main(table_name):
     """A merge of the functions above, acting as the main function."""
     filename = students_file(table_name)
     students = load_students(filename)
+    undo_stack = []
 
     while True:
         print_menu()
         choice = input("Please select an option: ").strip()
+
+        if choice in ("2", "3", "4"):
+            undo_stack.append(copy.deepcopy(students))
+            if len(undo_stack) > 10:
+                undo_stack.pop(0)
 
         if choice == "1":
             display_all_students(students)
@@ -413,6 +421,12 @@ def student_main(table_name):
             save_students(students, filename)
             print("Goodbye.")
             break
+        elif choice == "u":
+            if undo_stack:
+                students[:] = undo_stack.pop()
+                print(colorize("Undo done.", GREEN))
+            else:
+                print(colorize("Nothing to undo.", YELLOW))
         else:
             print(colorize("Invalid option.", RED))
 
