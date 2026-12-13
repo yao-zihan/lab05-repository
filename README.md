@@ -23,16 +23,38 @@ Teachers can register, log in, and manage the students in their own class.
 
 ### Project Structure
 
-| File | Description                                                  |
-|---|--------------------------------------------------------------|
-| `Driver.py` | Main entry point: from teacher login to student menu         |
-| `teacher.py` | Teacher account manager (register / login, password hashing) |
-| `Student.py` | Student class with data validation                           |
-| `Score.py` | Grade calculation and statistics                             |
-| `student_information_table.py` | Student CSV read/write helpers                               |
-| `color_function.py` | Terminal colour adder                                        |
-| `test_student.py` | Unit tests for the Student class                             |
-| `test_score.py` | Unit tests for the Score functions                           |
+| File | Description                                                 |
+|---|-------------------------------------------------------------|
+| `run.py` | Entry point: imports `main()` from `app.menu` and runs it   |
+| `app/color.py` | ANSI colour helpers (`colorize`)                            |
+| `app/score.py` | Grade calculation, average, highest/lowest, grade statistics |
+| `app/student.py` | `Student` class with validation on name, email, ID and score |
+| `app/teacher.py` | `Teacher` class, hashed password, register/login     |
+| `app/storage.py` | Convert between CSV lines and `Student` objects             |
+| `app/menu.py` | Menus, CRUD, search, filter, statistics, save/load, `main()` |
+| `tests/test_student.py` | Unit tests for `Student`                                    |
+| `tests/test_score.py` | Unit tests for `Score` functions                            |
+| `tests/test_teacher.py` | Unit tests for `Teacher`                  |
+
+### Contributions
+#### Zihan Yao
+- Build teacher registration and login (`app/teacher.py`).
+- Connected the teacher menu to the student menu (`main`, `do_teacher`).
+- Created the `Student` class with validation (`app/student.py`).
+- Wrote the choice 7-9 (`app/menu.py`).
+- Create grade calculation and statistics (`app/score.py`).
+- Wrote the unit test of Student (`tests/test_student.py`).
+
+#### Zicong Lin
+- Implemented CSV persistence (`app/storage.py`).
+- Wrote unit tests for Score. (`tests/test_score.py`)
+- Wrote the choice 4-6 (`app/menu.py`).
+- Create the method of undo the choice.
+
+#### Mingze Tang
+- Added terminal colors and input helpers (`app/color.py`). 
+- Wrote the unit test of Teacher (`tests/test_teacher.py`)
+- Wrote the choice 1-3 (`app/menu.py`).
 
 ### Some Thoughts
 
