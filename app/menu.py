@@ -103,7 +103,7 @@ def add_new_student(students):
                 print(colorize("Missing @ symbol",YELLOW))
             elif "." not in cleaned_email and "@" in cleaned_email:
                 print(colorize("Missing a DOT",YELLOW))
-            elif "@" and "." not in cleaned_email:
+            elif "@" not in cleaned_email and "." not in cleaned_email:
                 print(colorize("Missing a DOT and @ symbol",YELLOW))
             else:
                 cleaned_email = cleaned_email.strip().lower()
@@ -167,10 +167,15 @@ def edit_student(students):
         print("4. student id")
         print("5. Exit")
         number = get_nonempty("Please enter your choice: ")
-        if number == "1":         # Change the name
-            name_change = title_name(get_nonempty("Please enter the name of the student: "))
-            found_student._name = name_change
-            print(colorize(f"Successfully changed the name of the student: {name_change}", GREEN))
+        if number == "1":
+            while True:         # Change the name
+                name_change = title_name(get_nonempty("Please enter the name of the student: "))
+                if name_change.isdigit():
+                    print(colorize("Name can't be numbers.", YELLOW))
+                else:
+                    found_student._name = name_change
+                    break
+                print(colorize(f"Successfully changed the name of the student: {name_change}", GREEN))
 
         if number == "2":         # Change the email
             while True:
@@ -203,6 +208,13 @@ def edit_student(students):
         if number == "4":         # Change the student id
             while True:
                 id_change = get_nonempty("Student ID is:")
+                repeated_name = False
+                for student in students:
+                    if student.student_id == id_change:
+                        repeated_name = True
+                        break
+                if repeated_name:
+                    print(colorize(f"The student id already exists", YELLOW))
                 if not id_change.startswith("W"):
                     print(colorize("Please enter a student ID start with W", YELLOW))
                 else:
