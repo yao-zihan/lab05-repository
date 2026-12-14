@@ -9,6 +9,7 @@ from app.score import (SCORE_MIN, SCORE_MAX, PASS_SCORE, grade_calculation)
 from app.color import (
     colorize,
     RED,
+    GREEN,
     YELLOW
 )
 
@@ -96,6 +97,7 @@ class Student:
             status = "PASS"
         else:
             status = "FAIL"
-        return (f"id {self.student_id} | name {self.name} | "
+        text =  (f"id {self.student_id} | name {self.name} | "
                 f"email {self.email} | score {self.score:.1f} | "
                 f"status {self.grade()} | {status}")
+        return colorize(text, GREEN if self.is_passed() else RED)

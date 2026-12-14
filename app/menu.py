@@ -332,7 +332,7 @@ def show_statistics(students):
     average = average_score(students)
     status = grade_statistics(students)
 
-    print(f"Number of students{len(students)}")
+    print(f"Number of students: {len(students)}")
     print(f"Best: {colorize(str(best), GREEN)} {highest}")      #Using color to differentiate best and worst.
     print(f"Worst: {colorize(str(worst), RED)} {lowest}")
     print(f"Average score: {average}")
@@ -448,5 +448,6 @@ def main():
     if table_name is None:
         print("Goodbye.")
         return
-    print(f"Welcome! Entering table: {table_name}")
+    text = f"Welcome! Entering table: {table_name}"
+    print(colorize(text, GREEN))
     student_main(table_name)

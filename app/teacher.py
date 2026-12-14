@@ -154,7 +154,8 @@ def do_teacher():
             if table_name is None:
                 print("Login failed.")
             else:
-                print(f"Login successfully! Get {table_name}!")
+                text = f"Login successfully! Get {table_name}!"
+                print(colorize(text, GREEN))
                 return table_name
         elif choice == "3":
             return None
