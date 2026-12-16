@@ -19,7 +19,7 @@ Teachers can register, log in, and manage the students in their own class.
 - Filter students by grade (A-F) or by pass/fail
 - Show statistics: average, highest, lowest, pass rate, grade distribution
 - Save and load data from CSV files
-- Unit tests for `Student.py` and `Score.py`
+- Unit tests for `student.py` , `score.py` and `teacher.py`
 
 ### Project Structure
 
